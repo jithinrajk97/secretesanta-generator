@@ -12,7 +12,7 @@ pipeline {
     stages {
         stage('git-checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/jithinrajk97/secretsanta-generator.git'
+                checkout scm
             }
         }
 
@@ -56,19 +56,6 @@ pipeline {
                 sh 'docker run -d --name secretsanta-app -p 8081:8080 $IMAGE_NAME:latest'
                 sh 'docker ps'
             }
-        }
-    }
-
-    post {
-        always {
-            emailext (
-                subject: "Pipeline Status: ${BUILD_NUMBER}",
-                body: '''<html><body><p>Build Status: ${BUILD_STATUS}</p><p>Build Number: ${BUILD_NUMBER}</p><p>Check <a href="${BUILD_URL}">console output</a>.</p></body></html>''',
-                to: 'jithinraj.k97@gmail.com',
-                from: 'jenkins@example.com',
-                replyTo: 'jenkins@example.com',
-                mimeType: 'text/html'
-            )
         }
     }
 }
