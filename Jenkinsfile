@@ -1,6 +1,12 @@
 pipeline {
     agent any
 
+    options {
+        timeout(time: 10, unit: 'MINUTES')
+        disableConcurrentBuilds()
+        timestamps()
+    }
+
     tools {
         jdk 'jdk-demo'
         maven 'mvn-test'
@@ -19,7 +25,8 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'mvn clean package -DskipTests'
+                // -B = no extra logs, -DskipTests = test skip cheythu fast aakkam
+                sh 'mvn -B clean package -DskipTests'
             }
         }
     }
@@ -35,7 +42,7 @@ pipeline {
         failure {
             emailext(
                 subject: "Build FAILED - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                body: "Build fail aayi. Jenkinsil console nokkuka: ${env.BUILD_URL}",
+                body: "Build fail aayi. Console nokkuka: ${env.BUILD_URL}",
                 to: "${EMAIL_TO}"
             )
         }
