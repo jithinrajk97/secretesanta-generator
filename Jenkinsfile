@@ -25,8 +25,21 @@ pipeline {
 
         stage('Build') {
             steps {
-                // -B = no extra logs, -DskipTests = test skip cheythu fast aakkam
                 sh 'mvn -B clean package -DskipTests'
+            }
+        }
+
+        stage('Run') {
+            steps {
+                sh '''
+                    ls -lh target/*.jar
+                    pkill -f secretsanta || true
+                    sleep 2
+                    JAR_FILE=$(ls target/*.jar | head -n 1)
+                    nohup java -jar $JAR_FILE --server.port=8081 > app.log 2>&1 &
+                    sleep 10
+                    curl -s http://localhost:8081 || cat app.log
+                '''
             }
         }
     }
