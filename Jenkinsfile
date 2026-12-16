@@ -36,14 +36,14 @@ pipeline {
             emailext(
                 subject: "Build SUCCESS - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 body: "Build success aayi. Job: ${env.JOB_NAME}, Build: ${env.BUILD_NUMBER}",
-                to: "${EMAIL_TO}"
+                to: "jithinraj.k97@gmail.com"
             )
         }
         failure {
             emailext(
                 subject: "Build FAILED - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 body: "Build fail aayi. Console nokkuka: ${env.BUILD_URL}",
-                to: "${EMAIL_TO}"
+                to: "jithinraj.k97@gmail.com"
             )
         }
     }
